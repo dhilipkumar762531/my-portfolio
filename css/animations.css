@@ -1,0 +1,103 @@
+/* ==========================================================================
+   DHILIP K — ANIMATIONS & REDUCED MOTION (css/animations.css)
+   ========================================================================== */
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scrollDrop {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(12px);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes blinkCaret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Fallback CSS gentle float (enhanced/replaced smoothly when GSAP runs) */
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Scroll reveal baseline — gracefully visible even if JS animation fails */
+.reveal-up {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* When JS marks animations as active, prepare reveal targets */
+html.gsap-ready .reveal-up {
+  opacity: 0;
+  transform: translateY(34px);
+}
+
+/* Initial Hero Pre-Reveal only when GSAP ready */
+html.gsap-ready .hero-anim,
+html.gsap-ready .hero__stage .code-panel,
+html.gsap-ready .hero__stage .tech-badge {
+  opacity: 0;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html.gsap-ready .reveal-up,
+  html.gsap-ready .hero-anim,
+  html.gsap-ready .hero__stage .code-panel,
+  html.gsap-ready .hero__stage .tech-badge {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}
